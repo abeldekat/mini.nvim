@@ -1,0 +1,30 @@
+FAIL in tests/test_misc.lua | setup_termbg_sync() | handles bad response from terminal emulator:
+  Failed expectation for equality
+  Cause: different values
+  Left:  true
+  Right: false
+  Traceback:
+    tests/test_misc.lua:1017
+    tests/test_misc.lua:1111
+
+FAIL in tests/test_surround.lua | gen_spec | input | treesitter() | validates builtin treesitter presence:
+  Failed expectation for error matching pattern '%(mini%.surround%) Can not get parser for buffer 1 and language "aaa"%.'
+  Observed no error
+  Traceback:
+    tests/test_surround.lua:531
+
+FAIL in tests/test_snippets.lua | default_match() | works with exact match: tests/helpers.lua:83: Can not use `child.set_lines` because child process is blocked.
+  Traceback:
+    tests/helpers.lua:83
+    tests/helpers.lua:95
+    tests/test_snippets.lua:115
+    tests/test_snippets.lua:1327
+    tests/test_snippets.lua:1333
+
+FAIL in tests/test_snippets.lua | expand() | prepares for `insert` to be executed at cursor in Insert mode: tests/helpers.lua:83: Can not use `child.set_lines` because child process is blocked.
+  Traceback:
+    tests/helpers.lua:83
+    tests/helpers.lua:95
+    tests/test_snippets.lua:115
+    tests/test_snippets.lua:389
+    tests/test_snippets.lua:404

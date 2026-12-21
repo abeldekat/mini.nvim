@@ -112,6 +112,7 @@ local ensure_clean_state = function()
   child.lua([[while MiniSnippets.session.get() do MiniSnippets.session.stop() end]])
   -- while get() do stop() end
   child.ensure_normal_mode()
+  if helpers.is_windows() then sleep(10) end
   set_lines({})
   clear_log('events')
 end

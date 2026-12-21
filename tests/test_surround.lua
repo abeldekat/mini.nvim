@@ -527,13 +527,15 @@ T['gen_spec']['input']['treesitter()']['validates builtin treesitter presence'] 
   )
 
   -- Parser
+  if helpers.is_windows() then sleep(10) end
   child.bo.filetype = 'aaa'
   expect.error(
     function() type_keys('sd', 'F', '<CR>') end,
     '%(mini%.surround%) Can not get parser for buffer 1 and language "aaa"%.'
   )
 
-  -- - Should respect registered language for a filetype
+  -- Should respect registered language for a filetype
+  if helpers.is_windows() then sleep(10) end
   child.lua('vim.treesitter.language.register("my_aaa", "aaa")')
   expect.error(
     function() type_keys('sd', 'F', '<CR>') end,
